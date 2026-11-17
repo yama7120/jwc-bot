@@ -4514,6 +4514,7 @@ async function warProgress(mongoWar, teamLogos = {}) {
 
   //** タウンホール画像
   let imgTownHall = {
+    th19: null,
     th18: null,
     th17: null,
     th16: null,
@@ -4521,6 +4522,7 @@ async function warProgress(mongoWar, teamLogos = {}) {
     th14: null,
     th13: null,
   };
+  imgTownHall.th19 = await Canvas.loadImage('./image/th19_cam3.png');
   imgTownHall.th18 = await Canvas.loadImage('./image/th18_cam3.png');
   imgTownHall.th17 = await Canvas.loadImage('./image/th17_cam3.png');
   imgTownHall.th16 = await Canvas.loadImage('./image/th16_cam3.png');

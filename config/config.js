@@ -462,6 +462,7 @@ export default {
       { name: 'MATCH 15', value: 15 },
     ],
     townHallLevel: [
+      { name: 'TH19', value: '19' },
       { name: 'TH18', value: '18' },
       { name: 'TH17', value: '17' },
       { name: 'TH16', value: '16' },
@@ -471,6 +472,7 @@ export default {
       { name: 'TH12', value: '12' },
     ],
     townHallLevelInt: [
+      { name: 'TH19', value: 19 },
       { name: 'TH18', value: 18 },
       { name: 'TH17', value: 17 },
       { name: 'TH16', value: 16 },

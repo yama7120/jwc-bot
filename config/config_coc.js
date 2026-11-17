@@ -389,7 +389,7 @@ export default {
           maxLevel: {
             th3: 2, th4: 2, th5: 3, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 8, th12: 9, th13: 9, th14: 10, th15: 11, 
-            th16: 12, th17: 12, th18: 13,
+            th16: 12, th17: 12, th18: 13, th19: 14
           },
         },
         {
@@ -397,7 +397,7 @@ export default {
           maxLevel: {
             th3: 2, th4: 2, th5: 3, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 8, th12: 9, th13: 9, th14: 10, th15: 11, 
-            th16: 12, th17: 13, th18: 14,
+            th16: 12, th17: 13, th18: 14, th19: 15
           },
         },
         {
@@ -405,7 +405,7 @@ export default {
           maxLevel: {
             th3: 2, th4: 2, th5: 3, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 7, th12: 8, th13: 8, th14: 8, th15: 9, 
-            th16: 9, th17: 9, th18: 10,
+            th16: 9, th17: 9, th18: 10, th19: 11
           },
         },
         {
@@ -413,7 +413,7 @@ export default {
           maxLevel: {
             th3: 1, th4: 2, th5: 2, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 8, th12: 9, th13: 10, th14: 10, th15: 11, 
-            th16: 12, th17: 13, th18: 14,
+            th16: 12, th17: 13, th18: 14, th19: 15
           },
         },
         {
@@ -421,7 +421,7 @@ export default {
           maxLevel: {
             th3: 1, th4: 2, th5: 2, th6: 3, th7: 4, th8: 5, th9: 5, th10: 6,
             th11: 7, th12: 8, th13: 9, th14: 10, th15: 11, 
-            th16: 12, th17: 13, th18: 14,
+            th16: 12, th17: 13, th18: 14, th19: 15
           },
         },
         {
@@ -429,7 +429,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 2, th5: 2, th6: 3, th7: 4, th8: 5, th9: 6, th10: 6,
             th11: 7, th12: 8, th13: 9, th14: 10, th15: 10, 
-            th16: 11, th17: 12, th18: 13,
+            th16: 11, th17: 12, th18: 13, th19: 14
           },
         },
         {
@@ -437,7 +437,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 2, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 8, th12: 9, th13: 10, th14: 10, th15: 11, 
-            th16: 12, th17: 13, th18: 14,
+            th16: 12, th17: 13, th18: 14, th19: 15
           },
         },
         {
@@ -445,7 +445,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 1, th7: 2, th8: 3, th9: 4, th10: 4,
             th11: 5, th12: 5, th13: 6, th14: 7, th15: 8, 
-            th16: 9, th17: 10, th18: 11,
+            th16: 9, th17: 10, th18: 11, th19: 12
           },
         },
         {
@@ -453,7 +453,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 2, th8: 3, th9: 4, th10: 5,
             th11: 5, th12: 7, th13: 8, th14: 9, th15: 10, 
-            th16: 11, th17: 12, th18: 13,
+            th16: 11, th17: 12, th18: 13, th19: 14
           },
         },
         {
@@ -461,7 +461,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 3, th9: 4, th10: 6,
             th11: 7, th12: 8, th13: 9, th14: 9, th15: 10, 
-            th16: 11, th17: 12, th18: 13,
+            th16: 11, th17: 12, th18: 13, th19: 14
           },
         },
         {
@@ -469,7 +469,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 4,
             th11: 5, th12: 6, th13: 7, th14: 8, th15: 9, 
-            th16: 10, th17: 11, th18: 12,
+            th16: 10, th17: 11, th18: 12, th19: 13
           },
         },
         {
@@ -477,7 +477,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 3,
             th11: 5, th12: 6, th13: 7, th14: 8, th15: 9, 
-            th16: 10, th17: 11, th18: 12,
+            th16: 10, th17: 11, th18: 12, th19: 13
           },
         },
         {
@@ -485,7 +485,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 2, th12: 3, th13: 4, th14: 5, th15: 6, 
-            th16: 7, th17: 8, th18: 9,
+            th16: 7, th17: 8, th18: 9, th19: 10
           },
         },
         {
@@ -493,7 +493,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 2, th13: 3, th14: 4, th15: 5, 
-            th16: 6, th17: 7, th18: 8,
+            th16: 6, th17: 7, th18: 8, th19: 9
           },
         },
         {
@@ -501,7 +501,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 2, th14: 3, th15: 3, 
-            th16: 4, th17: 5, th18: 6,
+            th16: 4, th17: 5, th18: 6, th19: 7
           },
         },
         {
@@ -509,7 +509,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 2, th15: 3, 
-            th16: 4, th17: 4, th18: 5,
+            th16: 4, th17: 4, th18: 5, th19: 6
           },
         },
         {
@@ -517,7 +517,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 2, 
-            th16: 3, th17: 3, th18: 4,
+            th16: 3, th17: 3, th18: 4, th19: 5
           },
         },
         {
@@ -525,7 +525,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-            th16: 2, th17: 3, th18: 4,
+            th16: 2, th17: 3, th18: 4, th19: 5
           },
         },
         {
@@ -533,7 +533,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-            th16: 0, th17: 2, th18: 3,
+            th16: 0, th17: 2, th18: 3, th19: 4
           },
         },
       ],
@@ -543,7 +543,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 2, th8: 4, th9: 5, th10: 6,
             th11: 7, th12: 8, th13: 9, th14: 10, th15: 11, 
-            th16: 12, th17: 13, th18: 14,
+            th16: 12, th17: 13, th18: 14, th19: 15
           },
         },
         {
@@ -551,7 +551,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 2, th8: 4, th9: 5, th10: 6,
             th11: 7, th12: 9, th13: 10, th14: 11, th15: 12, 
-            th16: 13, th17: 14, th18: 15,
+            th16: 13, th17: 14, th18: 15, th19: 16
           },
         },
         {
@@ -559,7 +559,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 2, th9: 4, th10: 5,
             th11: 6, th12: 7, th13: 8, th14: 9, th15: 10, 
-            th16: 11, th17: 12, th18: 12,
+            th16: 11, th17: 12, th18: 12, th19: 13
           },
         },
         {
@@ -567,7 +567,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 2, th9: 4, th10: 5,
             th11: 7, th12: 9, th13: 10, th14: 11, th15: 12, 
-            th16: 13, th17: 14, th18: 15,
+            th16: 13, th17: 14, th18: 15, th19: 16
           },
         },
         {
@@ -575,7 +575,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 3,
             th11: 4, th12: 5, th13: 5, th14: 5, th15: 6, 
-            th16: 7, th17: 7, th18: 8,
+            th16: 7, th17: 7, th18: 8, th19: 9
           },
         },
         {
@@ -583,7 +583,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 3,
             th11: 4, th12: 5, th13: 6, th14: 6, th15: 6, 
-            th16: 7, th17: 7, th18: 8,
+            th16: 7, th17: 7, th18: 8, th19: 9
           },
         },
         {
@@ -591,7 +591,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 2,
             th11: 3, th12: 4, th13: 5, th14: 6, th15: 7, 
-            th16: 8, th17: 9, th18: 11,
+            th16: 8, th17: 9, th18: 11, th19: 11
           },
         },
         {
@@ -599,7 +599,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 3, th12: 5, th13: 5, th14: 6, th15: 7, 
-            th16: 8, th17: 9, th18: 9,
+            th16: 8, th17: 9, th18: 9, th19: 9
           },
         },
         {
@@ -607,7 +607,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 2, th13: 3, th14: 3, th15: 3, 
-            th16: 3, th17: 3, th18: 4,
+            th16: 3, th17: 3, th18: 4, th19: 5
           },
         },
         {
@@ -615,7 +615,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 2, th14: 3, th15: 4, 
-            th16: 4, th17: 4, th18: 4,
+            th16: 4, th17: 4, th18: 4, th19: 4
           },
         },
         {
@@ -623,7 +623,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 2, th15: 3, 
-            th16: 4, th17: 5, th18: 6,
+            th16: 4, th17: 5, th18: 6, th19: 7
           },
         },
         {
@@ -631,7 +631,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 2, 
-            th16: 3, th17: 4, th18: 5,
+            th16: 3, th17: 4, th18: 5, th19: 5
           },
         },
         {
@@ -639,7 +639,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-            th16: 2, th17: 3, th18: 4,
+            th16: 2, th17: 3, th18: 4, th19: 5
           },
         },
       ],
@@ -651,7 +651,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 4, th6: 4, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 8, th12: 9, th13: 9, th14: 9, th15: 10, 
-            th16: 11, th17: 12, th18: 13,
+            th16: 11, th17: 12, th18: 13, th19: 14
           },
         },
         {
@@ -659,7 +659,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 3, th7: 4, th8: 5, th9: 6, th10: 7,
             th11: 7, th12: 7, th13: 8, th14: 8, th15: 9, 
-            th16: 10, th17: 11, th18: 12,
+            th16: 10, th17: 11, th18: 12, th19: 13
           },
         },
         {
@@ -667,7 +667,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 4, th8: 5, th9: 5, th10: 5,
             th11: 5, th12: 6, th13: 6, th14: 6, th15: 6, 
-            th16: 6, th17: 6, th18: 7,
+            th16: 6, th17: 6, th18: 7, th19: 7
           },
         },
         {
@@ -675,7 +675,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 3,
             th11: 3, th12: 3, th13: 4, th14: 4, th15: 5, 
-            th16: 5, th17: 5, th18: 8,
+            th16: 5, th17: 5, th18: 8, th19: 8
           },
         },
         {
@@ -683,7 +683,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 5,
             th11: 6, th12: 7, th13: 7, th14: 7, th15: 7, 
-            th16: 7, th17: 7, th18: 8,
+            th16: 7, th17: 7, th18: 8, th19: 8
           },
         },
         {
@@ -691,7 +691,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 3,
             th11: 5, th12: 5, th13: 6, th14: 7, th15: 8, 
-            th16: 8, th17: 8, th18: 9,
+            th16: 8, th17: 8, th18: 9, th19: 9
           },
         },
         {
@@ -699,7 +699,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 2, th12: 3, th13: 4, th14: 4, th15: 4, 
-            th16: 4, th17: 4, th18: 4,
+            th16: 4, th17: 4, th18: 4, th19: 4
           },
         },
         {
@@ -707,7 +707,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 2, th14: 3, th15: 4, 
-            th16: 5, th17: 6, th18: 7,
+            th16: 5, th17: 6, th18: 7, th19: 7
           },
         },
         {
@@ -715,7 +715,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 2, 
-            th16: 3, th17: 4, th18: 4,
+            th16: 3, th17: 4, th18: 4, th19: 4
           },
         },
         {
@@ -723,7 +723,15 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-            th16: 2, th17: 3, th18: 4,
+            th16: 2, th17: 3, th18: 4, th19: 5
+          },
+        },
+        {
+          id: 104, name: 'Heroic Spell',
+          maxLevel: {
+            th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+            th11: 0, th12: 0, th13: 0, th14: 0, th15: 0,
+            th16: 0, th17: 2, th18: 3, th19: 4,
           },
         },
       ],
@@ -733,7 +741,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 2, th9: 3, th10: 4,
             th11: 5, th12: 6, th13: 7, th14: 8, th15: 9, 
-            th16: 10, th17: 11, th18: 12,
+            th16: 10, th17: 11, th18: 12, th19: 13
           },
         },
         {
@@ -741,7 +749,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 2, th9: 3, th10: 4,
             th11: 5, th12: 5, th13: 5, th14: 5, th15: 5, 
-            th16: 5, th17: 5, th18: 5,
+            th16: 5, th17: 5, th18: 5, th19: 5
           },
         },
         {
@@ -749,7 +757,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 2, th10: 4,
             th11: 5, th12: 5, th13: 5, th14: 5, th15: 5, 
-            th16: 5, th17: 6, th18: 7,
+            th16: 5, th17: 6, th18: 7, th19: 8
           },
         },
         {
@@ -757,7 +765,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 1, th10: 3,
             th11: 4, th12: 6, th13: 7, th14: 7, th15: 8, 
-            th16: 8, th17: 8, th18: 8,
+            th16: 8, th17: 8, th18: 8, th19: 8
           },
         },
         {
@@ -765,7 +773,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 3,
             th11: 4, th12: 5, th13: 5, th14: 5, th15: 6, 
-            th16: 6, th17: 7, th18: 8,
+            th16: 6, th17: 7, th18: 8, th19: 9
           },
         },
         {
@@ -773,7 +781,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 2, th13: 2, th14: 3, th15: 3, 
-            th16: 4, th17: 4, th18: 5,
+            th16: 4, th17: 4, th18: 5, th19: 5
           },
         },
         {
@@ -781,7 +789,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 2, th15: 3, 
-            th16: 4, th17: 5, th18: 6,
+            th16: 4, th17: 5, th18: 6, th19: 6
           },
         },
         {
@@ -789,7 +797,7 @@ export default {
           maxLevel: {
             th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
             th11: 0, th12: 0, th13: 0, th14: 0, th15: 1, 
-            th16: 2, th17: 3, th18: 4,
+            th16: 2, th17: 3, th18: 4, th19: 4
           },
         },
       ],
@@ -800,7 +808,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 10, th15: 15, 
-          th16: 15, th17: 15, th18: 15,
+          th16: 15, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -808,7 +816,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 10, th15: 10, 
-          th16: 15, th17: 15, th18: 15,
+          th16: 15, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -816,7 +824,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 10, th15: 15, 
-          th16: 15, th17: 15, th18: 15,
+          th16: 15, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -824,7 +832,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 10, th15: 10, 
-          th16: 10, th17: 15, th18: 15,
+          th16: 10, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -832,7 +840,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 10, 
-          th16: 10, th17: 15, th18: 15,
+          th16: 10, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -840,7 +848,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 10,
-          th16: 10, th17: 10, th18: 15,
+          th16: 10, th17: 10, th18: 15, th19: 15
         },
       },
       {
@@ -848,7 +856,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 10,
-          th16: 10, th17: 15, th18: 15,
+          th16: 10, th17: 15, th18: 15, th19: 15
         },
       },
       {
@@ -856,7 +864,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 10, 
-          th16: 10, th17: 10, th18: 10,
+          th16: 10, th17: 10, th18: 10, th19: 10
         },
       },
       {
@@ -864,7 +872,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-          th16: 10, th17: 10, th18: 10,
+          th16: 10, th17: 10, th18: 10, th19: 10
         },
       },
       {
@@ -872,7 +880,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-          th16: 10, th17: 10, th18: 10,
+          th16: 10, th17: 10, th18: 15, th19: 15
         },
       },
       {
@@ -880,7 +888,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0,
-          th16: 0, th17: 10, th18: 10,
+          th16: 0, th17: 10, th18: 10, th19: 10
         },
       },
       {
@@ -888,7 +896,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0,
-          th16: 0, th17: 0, th18: 10,
+          th16: 0, th17: 0, th18: 10, th19: 10
         },
       },
     ],
@@ -898,7 +906,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 3, th13: 4, th14: 4, th15: 5, 
-          th16: 5, th17: 5, th18: 6,
+          th16: 5, th17: 5, th18: 6, th19: 6
         },
       },
       {
@@ -906,7 +914,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 3, th13: 4, th14: 4, th15: 5, 
-          th16: 5, th17: 5, th18: 6,
+          th16: 5, th17: 5, th18: 6, th19: 6
         },
       },
       {
@@ -914,7 +922,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 3, th13: 4, th14: 4, th15: 5, 
-          th16: 5, th17: 5, th18: 5,
+          th16: 5, th17: 5, th18: 5, th19: 5
         },
       },
       {
@@ -922,7 +930,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 4, th14: 4, th15: 4, 
-          th16: 5, th17: 5, th18: 6,
+          th16: 5, th17: 5, th18: 6, th19: 6
         },
       },
       {
@@ -930,7 +938,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 4, th14: 4, th15: 4, 
-          th16: 5, th17: 5, th18: 6,
+          th16: 5, th17: 5, th18: 6, th19: 6
         },
       },
       {
@@ -938,7 +946,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 4, th15: 4, 
-          th16: 5, th17: 5, th18: 5,
+          th16: 5, th17: 5, th18: 5, th19: 6
         },
       },
       {
@@ -946,7 +954,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 4, 
-          th16: 4, th17: 5, th18: 6,
+          th16: 4, th17: 5, th18: 6, th19: 6
         },
       },
       {
@@ -954,7 +962,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-          th16: 3, th17: 4, th18: 4,
+          th16: 3, th17: 4, th18: 4, th19: 4
         },
       },
       {
@@ -962,7 +970,7 @@ export default {
         maxLevel: {
           th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
           th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, 
-          th16: 0, th17: 2, th18: 4,
+          th16: 0, th17: 2, th18: 4, th19: 4
         },
       },
     ],
@@ -1177,28 +1185,28 @@ export default {
       // API hallMaxLevel が遅れがちなので、ヒーロー上限はここを正とする
       heroes: {
         barbarianKing: {
-          th18: 110, th17: 100, th16: 95, th15: 90, th14: 85, th13: 75, th12: 65,
+          th19: 115, th18: 110, th17: 100, th16: 95, th15: 90, th14: 85, th13: 75, th12: 65,
           th11: 50, th10: 40, th9: 30, th8: 20, th7: 10, th6: 1, th5: 1, th4: 1,
         },
         archerQueen: {
-          th18: 110, th17: 100, th16: 95, th15: 90, th14: 85, th13: 75, th12: 65,
+          th19: 115, th18: 110, th17: 100, th16: 95, th15: 90, th14: 85, th13: 75, th12: 65,
           th11: 50, th10: 40, th9: 30, th8: 10,
         },
         grandWarden: {
-          th18: 85, th17: 75, th16: 70, th15: 65, th14: 60, th13: 50, th12: 40, th11: 20,
+          th19: 90, th18: 85, th17: 75, th16: 70, th15: 65, th14: 60, th13: 50, th12: 40, th11: 20,
         },
         royalChampion: {
-          th18: 55, th17: 50, th16: 45, th15: 40, th14: 30, th13: 25,
+          th19: 60, th18: 55, th17: 50, th16: 45, th15: 40, th14: 30, th13: 25,
         },
         minionPrince: {
-          th18: 95, th17: 90, th16: 80, th15: 70, th14: 60, th13: 50, th12: 40,
+          th19: 100, th18: 95, th17: 90, th16: 80, th15: 70, th14: 60, th13: 50, th12: 40,
           th11: 30, th10: 20, th9: 10,
         },
-        dragonDuke: { th18: 25, th17: 20, th16: 15, th15: 10 },
+        dragonDuke: { th19: 30, th18: 25, th17: 20, th16: 15, th15: 10 },
       },
       heroEquipments: {
-        common: { th18: 18, th17: 18, th16: 18, th15: 18, th14: 18, th13: 15, th12: 15, th11: 12, th10: 12, th9: 9, th8: 9 },
-        epic: { th18: 27, th17: 27, th16: 27, th15: 24, th14: 21, th13: 18, th12: 18, th11: 15, th10: 15, th9: 12, th8: 12 },
+        common: { th19: 18, th18: 18, th17: 18, th16: 18, th15: 18, th14: 18, th13: 15, th12: 15, th11: 12, th10: 12, th9: 9, th8: 9 },
+        epic: { th19: 27, th18: 27, th17: 27, th16: 27, th15: 24, th14: 21, th13: 18, th12: 18, th11: 15, th10: 15, th9: 12, th8: 12 },
       },
     },
     buildings: [
