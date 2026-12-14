@@ -81,6 +81,7 @@ export { getWeekNow };
 async function countHeroEquipment(arrEquipmentInAttack) {
   let commonCount = 0;
   let epicCount = 0;
+  let legendaryCount = 0;
 
   // 装備名からタイプを取得するためのマップを作成
   const equipmentMap = {};
@@ -96,12 +97,18 @@ async function countHeroEquipment(arrEquipmentInAttack) {
           commonCount++;
         } else if (type === 'epic') {
           epicCount++;
+        } else if (type === 'legendary') {
+          legendaryCount++;
         }
       });
     }
   });
 
-  const countEquip = { common: commonCount, epic: epicCount };
+  const countEquip = {
+    common: commonCount,
+    epic: epicCount,
+    legendary: legendaryCount,
+  };
   return countEquip;
 }
 export { countHeroEquipment };
@@ -745,6 +752,65 @@ async function getAccInfoDescriptionSuperTroops(scPlayer, formatLength) {
 }
 export { getAccInfoDescriptionSuperTroops };
 
+const SQUAD_NAME_ALIASES = {
+  'Dragon Squad': 'Dragons Squad',
+  'Dragons Squad': 'Dragons Squad',
+  'PEKKA Titan Squad': 'P.E.K.K.A Titan Squad',
+  'P.E.K.K.A Titan Squad': 'P.E.K.K.A Titan Squad',
+};
+
+function resolveSquadConfigName(name) {
+  return SQUAD_NAME_ALIASES[name] ?? name;
+}
+
+async function getAccInfoDescriptionSquads(scPlayer, formatLength) {
+  let description = '';
+  if (formatLength == 'long') {
+    description += '\n';
+    description += `* **SQUADS** ${config.emote.iconSquads}\n`;
+  }
+
+  const squadByName = new Map();
+  const addSquad = (unit) => {
+    if (!unit?.name || unit.village === 'builderBase') return;
+    const configName = resolveSquadConfigName(unit.name);
+    const item = config_coc.squads.find((s) => s.name === configName);
+    if (!item) return;
+    const existing = squadByName.get(configName);
+    if (!existing || Number(unit.level) > Number(existing.level)) {
+      squadByName.set(configName, {
+        name: configName,
+        level: Number(unit.level) || 0,
+        maxLevel:
+          item.maxLevel[`th${scPlayer.townHallLevel}`]
+          ?? Number(unit.maxLevel)
+          ?? 0,
+      });
+    }
+  };
+  scPlayer.homeTroops?.forEach(addSquad);
+  scPlayer.troops?.forEach(addSquad);
+
+  const ordered = (config_coc.squads ?? [])
+    .map((s) => squadByName.get(s.name))
+    .filter(Boolean);
+
+  if (ordered.length === 0) {
+    description += '*None*\n';
+    return description;
+  }
+
+  description += ordered
+    .map((s) => {
+      const text = `${s.level}/${s.maxLevel}`;
+      return s.level === s.maxLevel ? `**${text}**` : text;
+    })
+    .join(' · ');
+  description += `\n`;
+  return description;
+}
+export { getAccInfoDescriptionSquads };
+
 function isLegendLeagueTierId(leagueTierId) {
   return (
     leagueTierId === config_coc.leagueId.legend
@@ -905,6 +971,12 @@ async function getAccInfoDescriptionAccData(mongoAcc, formatLength) {
     mongoAcc.lvSieges.maxLevel,
     'Siege Machines',
   );
+  description += createDescriptionLevels(
+    config.emote.iconSquads,
+    mongoAcc.lvSquads?.level ?? 0,
+    mongoAcc.lvSquads?.maxLevel ?? 0,
+    'Squads',
+  );
 
   return description;
 }
@@ -918,7 +990,8 @@ function createDescriptionLevels(emote, level, maxLevel, strItem) {
   if (level == maxLevel) {
     description += `${emote} **${level}/${maxLevel}** :white_check_mark: - ${strItem}\n`;
   } else {
-    const rateGrowth = Math.round((level / maxLevel) * 100);
+    // 941/945 → 99% など、四捨五入で 100% にならないよう切り捨て
+    const rateGrowth = Math.floor((level / maxLevel) * 100);
     let emoteRate = '';
     if (rateGrowth >= 95) {
       emoteRate = ':green_circle:';

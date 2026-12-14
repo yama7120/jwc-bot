@@ -542,8 +542,13 @@ async function warAttacks(interaction, client) {
           };
           let time = attack.unixTime == null ? '' : `<t:${attack.unixTime}:t> `;
           description += `${time}${stars[0]}${stars[1]}${stars[2]} **${attack.destruction}%**`;
-          if (countEquip && countEquip.epic > 0) {
-            description += ` _E${countEquip.epic}_`;
+          if (countEquip) {
+            if (countEquip.epic > 0) {
+              description += ` _E${countEquip.epic}_`;
+            }
+            if (countEquip.legendary > 0) {
+              description += ` _L${countEquip.legendary}_`;
+            }
           }
           description += `\n`;
           description += `${config.emote.thn[attack.townHallLevel]} ${functions.nameReplacer(attack.name)}`;

@@ -103,6 +103,7 @@ export default {
     iconDarkSpells: '<:iconPoison:1225794405059788820>',
     iconPets: '<:lassi:1225794505198800928>',
     iconSieges: '<:smWallWrecker:1311196107975692350>',
+    iconSquads: '<:squad:1581948917262721034>',
     builder: '<:builder:1334676296701317151>',
   },
   link: {

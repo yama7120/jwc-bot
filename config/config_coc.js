@@ -900,6 +900,93 @@ export default {
         },
       },
     ],
+    // Squad: 解放は Squad Barracks レベル（TH8–19）。レベル2–3への強化は TH19 のみ。
+    squads: [
+      {
+        id: 1, name: 'Barch Squad', unlockTh: 8,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 1, th9: 1, th10: 1,
+          th11: 1, th12: 1, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 2, name: 'Giant Wizard Squad', unlockTh: 9,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 1, th10: 1,
+          th11: 1, th12: 1, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 3, name: 'Wall Breaker Squad', unlockTh: 10,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 1,
+          th11: 1, th12: 1, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 4, name: 'Minion Squad', unlockTh: 11,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 1, th12: 1, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 5, name: 'Balloon Squad', unlockTh: 12,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 1, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 6, name: 'Golem Witch Squad', unlockTh: 13,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 1, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 7, name: 'Hog Rider Squad', unlockTh: 14,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 1, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 8, name: 'Miner Squad', unlockTh: 15,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 0, th15: 1, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 9, name: 'Healer Squad', unlockTh: 16,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, th16: 1, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 10, name: 'P.E.K.K.A Titan Squad', unlockTh: 17,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, th16: 0, th17: 1, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 11, name: 'Dragons Squad', unlockTh: 18,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, th16: 0, th17: 0, th18: 1, th19: 3,
+        },
+      },
+      {
+        id: 12, name: 'Baby Dragon Squad', unlockTh: 19,
+        maxLevel: {
+          th3: 0, th4: 0, th5: 0, th6: 0, th7: 0, th8: 0, th9: 0, th10: 0,
+          th11: 0, th12: 0, th13: 0, th14: 0, th15: 0, th16: 0, th17: 0, th18: 0, th19: 3,
+        },
+      },
+    ],
     sieges: [
       {
         id: 51, name: 'Wall Wrecker',
@@ -1014,6 +1101,10 @@ export default {
       {
         id: 913, name: 'Stick Horse', hero: 'Barbarian King', type: 'epic',
         emote: '<:eqStickFireHorse:1470688423458373703>'
+      },
+      {
+        id: 914, name: 'Blizzard Axe', hero: 'Barbarian King', type: 'legendary',
+        emote: '<:eqBlizzardAxe:1581945215013363823>'
       },
       {
         id: 0, name: 'Barbarian Puppet', hero: 'Barbarian King', type: 'common',
@@ -1179,7 +1270,8 @@ export default {
     ],
     /*
     新装備実装時
-    1. config_coc.heroEquipments に追加
+    1. config_coc.heroEquipments に追加（type: common / epic / legendary）
+    2. legendary 新規時は maxLevel.heroEquipments.legendary も確認
     */
       maxLevel: {
       // API hallMaxLevel が遅れがちなので、ヒーロー上限はここを正とする
@@ -1207,6 +1299,11 @@ export default {
       heroEquipments: {
         common: { th19: 18, th18: 18, th17: 18, th16: 18, th15: 18, th14: 18, th13: 15, th12: 15, th11: 12, th10: 12, th9: 9, th8: 9 },
         epic: { th19: 27, th18: 27, th17: 27, th16: 27, th15: 24, th14: 21, th13: 18, th12: 18, th11: 15, th10: 15, th9: 12, th8: 12 },
+        // Legendary: max 33。28–30 は TH16、31–33 は TH18（公式）
+        legendary: {
+          th19: 33, th18: 33, th17: 30, th16: 30, th15: 27, th14: 24,
+          th13: 21, th12: 21, th11: 18, th10: 18, th9: 15, th8: 15,
+        },
       },
     },
     buildings: [

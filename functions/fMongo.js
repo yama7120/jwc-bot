@@ -296,6 +296,7 @@ async function updateAcc(client, tagAccount) {
   };
   let lvPets = { level: 0, maxLevel: 0 };
   let lvSieges = { level: 0, maxLevel: 0 };
+  let lvSquads = { level: 0, maxLevel: 0 };
 
   // 通常ユニットと闇ユニット
   scPlayer.homeTroops.forEach((troop) => {
@@ -335,9 +336,35 @@ async function updateAcc(client, tagAccount) {
     }
   });
 
+  // Squad（homeTroops / troops のどちらに載っても拾う）
+  const squadNameAliases = {
+    'Dragon Squad': 'Dragons Squad',
+    'PEKKA Titan Squad': 'P.E.K.K.A Titan Squad',
+  };
+  const squadByName = new Map();
+  const addSquadCandidate = (unit) => {
+    if (!unit?.name || unit.village === 'builderBase') return;
+    const configName = squadNameAliases[unit.name] ?? unit.name;
+    const item = config_coc.squads.find((s) => s.name === configName);
+    if (!item) return;
+    const existing = squadByName.get(configName);
+    if (!existing || Number(unit.level) > Number(existing.level)) {
+      squadByName.set(configName, { ...unit, name: configName });
+    }
+  };
+  scPlayer.homeTroops?.forEach(addSquadCandidate);
+  scPlayer.troops?.forEach(addSquadCandidate);
+  for (const unit of squadByName.values()) {
+    const item = config_coc.squads.find((s) => s.name === unit.name);
+    if (!item) continue;
+    lvSquads.level += Number(unit.level) || 0;
+    lvSquads.maxLevel += item.maxLevel[`th${scPlayer.townHallLevel}`] ?? 0;
+  }
+
   listing.lvTroops = lvTroops;
   listing.lvPets = lvPets;
   listing.lvSieges = lvSieges;
+  listing.lvSquads = lvSquads;
 
   // 呪文
   let lvSpells = { normal: 0, dark: 0 };
@@ -429,8 +456,8 @@ async function updateAcc(client, tagAccount) {
       rc: { level: 0, maxLevel: 0 },
       mp: { level: 0, maxLevel: 0 },
     };
-    const epicEquipments = config_coc.heroEquipments.filter(
-      (eq) => eq.type === 'epic',
+    const trackedEquipments = config_coc.heroEquipments.filter(
+      (eq) => eq.type === 'epic' || eq.type === 'legendary',
     );
 
     const equipmentByName = new Map();
@@ -492,8 +519,8 @@ async function updateAcc(client, tagAccount) {
       );
     }
 
-    // 未所持の装備も0で初期化
-    epicEquipments.forEach(({ name }) => {
+    // 未所持の epic / legendary も0で初期化
+    trackedEquipments.forEach(({ name }) => {
       const key =
         name.replace(/\s+/g, '').charAt(0).toLowerCase() +
         name.replace(/\s+/g, '').slice(1);
@@ -519,6 +546,7 @@ async function updateAcc(client, tagAccount) {
       lvSpells.dark.level +
       lvPets.level +
       lvSieges.level +
+      lvSquads.level +
       lvHeroes.level +
       listing.lvHeroEquipment.total.level;
 
@@ -529,6 +557,7 @@ async function updateAcc(client, tagAccount) {
       lvSpells.dark.maxLevel +
       lvPets.maxLevel +
       lvSieges.maxLevel +
+      lvSquads.maxLevel +
       lvHeroes.maxLevel +
       listing.lvHeroEquipment.total.maxLevel;
 

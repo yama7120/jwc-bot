@@ -735,6 +735,7 @@ async function accountSingle(interaction, client, subcommand) {
       description += await functions.getAccInfoDescriptionHeroes(resultScan.scPlayer, true, 'long');
     };
     description += await functions.getAccInfoDescriptionSuperTroops(resultScan.scPlayer, 'long');
+    description += await functions.getAccInfoDescriptionSquads(resultScan.scPlayer, 'long');
     description += await functions.getAccInfoDescriptionRankedBattles(resultScan.scPlayer, mongoAcc, 'long');
     //description += await functions.getAccInfoDescriptionTrophies(resultScan.scPlayer, mongoAcc, 'long');
   }
