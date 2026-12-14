@@ -752,65 +752,6 @@ async function getAccInfoDescriptionSuperTroops(scPlayer, formatLength) {
 }
 export { getAccInfoDescriptionSuperTroops };
 
-const SQUAD_NAME_ALIASES = {
-  'Dragon Squad': 'Dragons Squad',
-  'Dragons Squad': 'Dragons Squad',
-  'PEKKA Titan Squad': 'P.E.K.K.A Titan Squad',
-  'P.E.K.K.A Titan Squad': 'P.E.K.K.A Titan Squad',
-};
-
-function resolveSquadConfigName(name) {
-  return SQUAD_NAME_ALIASES[name] ?? name;
-}
-
-async function getAccInfoDescriptionSquads(scPlayer, formatLength) {
-  let description = '';
-  if (formatLength == 'long') {
-    description += '\n';
-    description += `* **SQUADS** ${config.emote.iconSquads}\n`;
-  }
-
-  const squadByName = new Map();
-  const addSquad = (unit) => {
-    if (!unit?.name || unit.village === 'builderBase') return;
-    const configName = resolveSquadConfigName(unit.name);
-    const item = config_coc.squads.find((s) => s.name === configName);
-    if (!item) return;
-    const existing = squadByName.get(configName);
-    if (!existing || Number(unit.level) > Number(existing.level)) {
-      squadByName.set(configName, {
-        name: configName,
-        level: Number(unit.level) || 0,
-        maxLevel:
-          item.maxLevel[`th${scPlayer.townHallLevel}`]
-          ?? Number(unit.maxLevel)
-          ?? 0,
-      });
-    }
-  };
-  scPlayer.homeTroops?.forEach(addSquad);
-  scPlayer.troops?.forEach(addSquad);
-
-  const ordered = (config_coc.squads ?? [])
-    .map((s) => squadByName.get(s.name))
-    .filter(Boolean);
-
-  if (ordered.length === 0) {
-    description += '*None*\n';
-    return description;
-  }
-
-  description += ordered
-    .map((s) => {
-      const text = `${s.level}/${s.maxLevel}`;
-      return s.level === s.maxLevel ? `**${text}**` : text;
-    })
-    .join(' · ');
-  description += `\n`;
-  return description;
-}
-export { getAccInfoDescriptionSquads };
-
 function isLegendLeagueTierId(leagueTierId) {
   return (
     leagueTierId === config_coc.leagueId.legend
