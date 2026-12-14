@@ -3,12 +3,12 @@ export default {
   token: process.env.BOT_TOKEN,
   mongo: { nameDatabase: 'jwc' },
   footer: 'JWC',
-  lvTH: 18,
-  lvTHmix: [18, 17, 16],
+  lvTH: 19,
+  lvTHmix: [19, 17, 16],
   rangeLvTH: { min: 12, max: 19 },
   cronWarStatus: { j1: 'on', j2: 'on', swiss: 'on', mix: 'on', cup: 'on' }, // on / off
   season: { j1: 20, j2: 20, j: 20, swiss: 20, mix: 20, cup: 1 },
-  seasonNext: { j1: 20, j2: 20, swiss: 20, mix: 20, cup: 1 }, // 応募受付時の表示、ロール付与時
+  seasonNext: { j1: 21, j2: 21, swiss: 21, mix: 21, cup: 1 }, // 応募受付時の表示、ロール付与時
   seasonLast: { j1: 19, j2: 19, swiss: 19, mix: 19, cup: 1 },
   league: {
     j1: 'J1',
@@ -615,6 +615,13 @@ export default {
         j2: '1503378570683088997',
         swiss: '1503378645060812912',
         mix: '1503378680884498513',
+      },
+      s21: {
+        all: '1581973324076949595',
+        j1: '1581973121445924915',
+        j2: '1581973006077399050',
+        swiss: '1581972906412478494',
+        mix: '1581972547509948426',
       },
     },
   },

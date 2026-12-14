@@ -21,6 +21,7 @@ export default {
         { season: 18, year: 2025, lvTH: 17 },
         { season: 19, year: 2026, lvTH: 18 },
         { season: 20, year: 2026, lvTH: 18 },
+        { season: 21, year: 2027, lvTH: 19 },
       ],
       j2: [
         { season: 2, year: 2017, lvTH: 11 },
@@ -42,6 +43,7 @@ export default {
         { season: 18, year: 2025, lvTH: 17 },
         { season: 19, year: 2026, lvTH: 18 },
         { season: 20, year: 2026, lvTH: 18 },
+        { season: 21, year: 2027, lvTH: 19 },
       ],
       j3: [
         { season: 2, year: 2017, lvTH: 11 },
@@ -66,6 +68,7 @@ export default {
         { season: 18, year: 2025, lvTH: 17 },
         { season: 19, year: 2026, lvTH: 18 },
         { season: 20, year: 2026, lvTH: 18 },
+        { season: 21, year: 2027, lvTH: 19 },
       ],
       mix: [
         { season: 12, year: 2022, lvTH: [14, 13, 12], bd: [4, 3, 3], hit: 1 },
@@ -77,6 +80,8 @@ export default {
         { season: 18.5, year: 2025, lvTH: [17, 16, 15, 14, 13], bd: [1, 1, 1, 1, 1], hit: 1 },
         { season: 19, year: 2026, lvTH: [18, 17, 16, 15, 14], bd: [3, 1, 2, 2, 2], hit: 1 },
         { season: 20, year: 2026, lvTH: [18, 17, 16], bd: [1, 2, 2], hit: 1 },
+        // S21: 5v 予定 / bd 未定（確定後に追記）
+        { season: 21, year: 2027, lvTH: [19, 18, 17, 16, 15], hit: 1 },
       ],
       cup: [
         { season: 1, year: 2026, lvTH: 18, hit: 2 },
