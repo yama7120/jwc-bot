@@ -236,12 +236,17 @@ async function cronUpdate2am(client) {
 export { cronUpdate2am };
 
 async function runCronStep(jobLabel, stepName, fn) {
+  const startedAt = Date.now();
+  console.log(`[${jobLabel}] step start: ${stepName}`);
   try {
     await fn();
+    console.log(
+      `[${jobLabel}] step ok: ${stepName} elapsed=${Date.now() - startedAt}ms`,
+    );
     return true;
   } catch (e) {
     console.error(
-      `[${jobLabel}] step failed: ${stepName}:`,
+      `[${jobLabel}] step failed: ${stepName} elapsed=${Date.now() - startedAt}ms:`,
       e?.message ?? e,
     );
     return false;
@@ -258,19 +263,38 @@ async function cronUpdate2pmLegend1(client) {
 
     // 1) 日次データ更新（失敗しても後続を試みる）
     let nAccs = 0;
+    const autoUpdateStartedAt = Date.now();
+    console.log(`[${job}] step start: autoUpdateAcc`);
     try {
       nAccs = await autoUpdateAcc(client);
+      console.log(
+        `[${job}] step ok: autoUpdateAcc elapsed=${Date.now() - autoUpdateStartedAt}ms accounts=${nAccs}`,
+      );
     } catch (e) {
-      console.error(`[${job}] step failed: autoUpdateAcc:`, e?.message ?? e);
+      console.error(
+        `[${job}] step failed: autoUpdateAcc elapsed=${Date.now() - autoUpdateStartedAt}ms:`,
+        e?.message ?? e,
+      );
     }
 
-    // 2) 終了日の防衛不足分を平均値で埋めてから result / 順位保存
+    // 2) 終了日の防衛不足分を平均値で埋めてから掲示板通知
     await runCronStep(job, 'applyLegend1EndedDayDefenseAvgFill', () =>
       applyLegend1EndedDayDefenseAvgFill(client, seasonData),
     );
-
-    // 3) ユーザー向け result を最優先（rankingMain の Mongo sort 失敗で止まらないように前に置く）
     await runCronStep(job, 'legends200', () => fMongo.legends200(client));
+
+    // 3) 掲示板通知を先に出す（個人 result / rankingMain を待たない）
+    await runCronStep(job, 'sendLogUpdated', () =>
+      sendLogUpdated(client, nAccs, seasonData),
+    );
+    console.log(
+      `[${job}] UPDATED posted elapsed=${Date.now() - startedAt}ms accounts=${nAccs}`,
+    );
+    await runCronStep(job, 'sendLogLegendDay', () =>
+      sendLogLegendDay(client, seasonData),
+    );
+
+    // 4) 順位保存と個人 result（rankingMain の Mongo sort 失敗で止まらないように前に置く）
     await runCronStep(job, 'saveAllLegend1DayRanks', () =>
       saveAllLegend1DayRanks(client, seasonData),
     );
@@ -278,18 +302,12 @@ async function cronUpdate2pmLegend1(client) {
       sendLegendResult(client, seasonData),
     );
 
-    // 4) ランキング集計（失敗しても result は既に送済）
+    // 5) ランキング集計（失敗しても result は既に送済）
     await runCronStep(job, 'rankingMain', () =>
       fRanking.rankingMain(client.clientMongo),
     );
 
-    // 5) 掲示板・新日エントリ
-    await runCronStep(job, 'sendLogUpdated', () =>
-      sendLogUpdated(client, nAccs, seasonData),
-    );
-    await runCronStep(job, 'sendLogLegendDay', () =>
-      sendLogLegendDay(client, seasonData),
-    );
+    // 6) ステータス・新日エントリ
     await runCronStep(job, 'updateStatusInfoLegend', () =>
       functions.updateStatusInfoLegend(client, seasonData),
     );
@@ -445,6 +463,7 @@ async function addNewDayToLegendAccounts(client, seasonData) {
 }
 
 async function autoUpdateAcc(client) {
+  const startedAt = Date.now();
   console.log(`start: autoUpdateAcc`);
 
   // 並び順は更新結果に不要。Mongo sort は 32MB 制限で落ちうるので使わない
@@ -489,6 +508,9 @@ async function autoUpdateAcc(client) {
     }
   }
 
+  console.log(
+    `end: autoUpdateAcc elapsed=${Date.now() - startedAt}ms accounts=${accountsAll.length} throttled=${failedTags.length}`,
+  );
   return accountsAll.length;
 }
 
@@ -729,6 +751,9 @@ async function sendLogUpdated(client, nAccs, seasonData) {
   myEmbed.setColor(config.color.main);
   myEmbed.setFooter({ text: footer, iconURL: config.urlImage.jwc });
   await client.channels.cache.get(config.logch.freeBotRoom).send({ embeds: [myEmbed] });
+  console.log(
+    `sendLogUpdated posted: accounts=${nAccs} top10=${top10.length} day=${targetDay}`,
+  );
 }
 
 function legendAccountHasBattleNotifications(logSettings) {
@@ -773,10 +798,14 @@ async function sendLogLegendDayToMonitoredLegend1(client, embed) {
 
   console.log(`sendLogLegendDayToMonitoredLegend1: ${accounts.length} accounts`);
 
+  const startedAt = Date.now();
   for (const acc of accounts) {
     await sendLegendDayEmbedToAccount(client, acc, embed);
     await functions.sleep(200);
   }
+  console.log(
+    `sendLogLegendDayToMonitoredLegend1 done: accounts=${accounts.length} elapsed=${Date.now() - startedAt}ms`,
+  );
 }
 
 async function sendLogLegendDay(client, seasonData) {
@@ -800,6 +829,7 @@ async function sendLogLegendDay(client, seasonData) {
   const freeCh = client.channels.cache.get(config.logch.freeBotRoom);
   if (freeCh?.isTextBased()) {
     await freeCh.send({ embeds: [myEmbed] });
+    console.log(`sendLogLegendDay public posted: day=${seasonData.daysNow}`);
   } else {
     console.error('freeBotRoom not found or not text-based');
   }
@@ -809,6 +839,7 @@ async function sendLogLegendDay(client, seasonData) {
 
 
 async function sendLegendResult(client, seasonData) {
+  const startedAt = Date.now();
   // result は slash では文字列 'true'。boolean も許容。current 有無は必須にしない
   const query = {
     status: true,
@@ -841,7 +872,7 @@ async function sendLegendResult(client, seasonData) {
   const legend200Borders = getLegendRank200BorderTrophies(legends200);
   const summaryByPilot = new Map();
 
-  console.log(`sendLegendResult: ${mongoAccs.length}`);
+  console.log(`sendLegendResult: ${mongoAccs.length} accounts`);
   let sent = 0;
   let skippedNoImg = 0;
   let skippedDelivery = 0;
@@ -878,7 +909,7 @@ async function sendLegendResult(client, seasonData) {
 
   await sendLegendSummaryByPilot(client, seasonData, summaryByPilot);
   console.log(
-    `end: sendLegendResult sent=${sent} noImg=${skippedNoImg} deliveryFail=${skippedDelivery} err=${failed}`,
+    `end: sendLegendResult sent=${sent} noImg=${skippedNoImg} deliveryFail=${skippedDelivery} err=${failed} elapsed=${Date.now() - startedAt}ms accounts=${mongoAccs.length}`,
   );
 }
 
