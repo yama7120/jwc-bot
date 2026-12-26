@@ -22,6 +22,29 @@ const WAR_UPDATE_CONCURRENCY = 4;
 const ACC_UPDATE_CONCURRENCY = 10;
 const ACC_UPDATE_BATCH_DELAY_MS = 1500;
 
+const LEGEND_DAY_PROJECTION = {
+  _id: 0,
+  tag: 1,
+  name: 1,
+  'legend.days': 1,
+  leagueTier: 1,
+};
+const LEGEND_RESULT_ACCOUNT_PROJECTION = {
+  _id: 0,
+  tag: 1,
+  trophies: 1,
+  name: 1,
+  townHallLevel: 1,
+  leagueTier: 1,
+  pilotDC: 1,
+  legendStatistics: 1,
+  'legend.days': 1,
+  'legend.events': 1,
+  'legend.current': 1,
+  'legend.previousDay': 1,
+  'legend.logSettings': 1,
+};
+
 
 async function cronWarAutoUpdate(client, league) {
   if (isHeavyCronRunning()) {
@@ -327,25 +350,32 @@ async function addNewDayToLegendAccounts(client, seasonData) {
       .collection('config')
       .findOne({ name: 'rankedBattlesSeason' });
 
-    let seasonId, currentDay;
-    if (!configData) {
-      console.log('rankedBattlesSeason config not found, using seasonData values');
-      seasonId = seasonData.seasonId;
-      currentDay = seasonData.daysNow;
-    } else {
-      seasonId = configData.seasonId;
-      currentDay = configData.currentDay;
+    // 14:00 直後は config.currentDay が前日のまま残りうるので seasonData を正とする
+    const seasonId = seasonData?.seasonId ?? configData?.seasonId;
+    const currentDay = seasonData?.daysNow ?? configData?.currentDay;
+    if (!seasonId || currentDay == null) {
+      console.error('addNewDayToLegendAccounts: missing seasonId/currentDay');
+      return;
     }
 
     const query = {
       status: true,
       'legend.days': { $exists: true, $ne: null }
     };
+    const options = {
+      projection: {
+        _id: 0,
+        tag: 1,
+        trophies: 1,
+        'legend.days': 1,
+        'legend.current.trophies': 1,
+      },
+    };
 
     const accounts = await client.clientMongo
       .db('jwc')
       .collection('accounts')
-      .find(query)
+      .find(query, options)
       .toArray();
 
     console.log(`Found ${accounts.length} accounts with legend.days array`);
@@ -461,6 +491,7 @@ async function addNewDayToLegendAccounts(client, seasonData) {
     console.error('Error in addNewDayToLegendAccounts:', error);
   }
 }
+export { addNewDayToLegendAccounts };
 
 async function autoUpdateAcc(client) {
   const startedAt = Date.now();
@@ -637,14 +668,18 @@ async function sendLogUpdated(client, nAccs, seasonData) {
       trophies: 1,
       townHallLevel: 1,
       unixTimeRequest: 1,
-      legend: 1,
       homeClanAbbr: 1,
-      diffAttackWins: 1
+      diffAttackWins: 1,
+      'legend.days': 1,
     }
   };
+  const findStartedAt = Date.now();
   const cursor = client.clientMongo.db('jwc').collection('accounts').find(query, options);
   const accountsAll = await cursor.toArray();
   await cursor.close();
+  console.log(
+    `sendLogUpdated loaded accounts=${accountsAll.length} elapsed=${Date.now() - findStartedAt}ms`,
+  );
 
   const rankedBattlesConfig = await client.clientMongo
     .db('jwc')
@@ -697,7 +732,7 @@ async function sendLogUpdated(client, nAccs, seasonData) {
       defenseTrophies >= 0 ? `+${defenseTrophies}` : `${defenseTrophies}`;
     const emoteTH = config.emote.thn[acc.townHallLevel];
     const nameAcc = `**${functions.nameReplacer(acc.name)}**`;
-    const clanInfo = acc.homeClanAbbr.j != ''
+    const clanInfo = acc.homeClanAbbr?.j
       ? ` | ${config.emote.jwc} ${String(acc.homeClanAbbr.j).toUpperCase()}`
       : '';
 
@@ -788,7 +823,7 @@ async function sendLogLegendDayToMonitoredLegend1(client, embed) {
     tag: 1,
     name: 1,
     pilotDC: 1,
-    legend: 1,
+    'legend.logSettings': 1,
   };
   const accounts = await client.clientMongo
     .db('jwc')
@@ -847,21 +882,10 @@ async function sendLegendResult(client, seasonData) {
     'legend.logSettings.result': { $in: ['true', true] },
     'legend.logSettings.post': { $nin: ['NA', 'false', false, null] },
   };
-  const options = {
-    projection: {
-      _id: 0,
-      tag: 1,
-      trophies: 1,
-      legend: 1,
-      leagueTier: 1,
-      pilotDC: 1,
-      name: 1,
-      townHallLevel: 1
-    }
-  };
-
-  const cursor = client.clientMongo.db('jwc').collection('accounts').find(query, options);
-  const mongoAccs = await cursor.toArray();
+  const cursor = client.clientMongo.db('jwc').collection('accounts').find(query, {
+    projection: { _id: 0, tag: 1, name: 1 },
+  });
+  const targets = await cursor.toArray();
   await cursor.close();
 
   const legends200 = await client.clientMongo.db('jwc').collection('ranking').findOne(
@@ -872,21 +896,32 @@ async function sendLegendResult(client, seasonData) {
   const legend200Borders = getLegendRank200BorderTrophies(legends200);
   const summaryByPilot = new Map();
 
-  console.log(`sendLegendResult: ${mongoAccs.length} accounts`);
+  console.log(`sendLegendResult: ${targets.length} accounts`);
   let sent = 0;
   let skippedNoImg = 0;
   let skippedDelivery = 0;
   let failed = 0;
 
-  for (let i = 0; i < mongoAccs.length; i++) {
-    const mongoAcc = mongoAccs[i];
-
-    console.log(`[sendLegendResult ${i + 1}/${mongoAccs.length}] ${mongoAcc.name} (${mongoAcc.tag}) post=${mongoAcc.legend?.logSettings?.post}`);
-
-    const rankInfo = buildLegendDayRankInfo(mongoAcc, japanRankMap);
+  for (let i = 0; i < targets.length; i++) {
+    const tag = targets[i]?.tag;
+    let mongoAcc = null;
+    let resultR1 = null;
 
     try {
-      const resultR1 = await fCanvas.legendStatsR1(client, mongoAcc, 'previous');
+      mongoAcc = await client.clientMongo.db('jwc').collection('accounts').findOne(
+        { tag },
+        { projection: LEGEND_RESULT_ACCOUNT_PROJECTION },
+      );
+      if (!mongoAcc) {
+        failed += 1;
+        console.warn(`[sendLegendResult ${i + 1}/${targets.length}] missing account ${tag}`);
+        continue;
+      }
+
+      console.log(`[sendLegendResult ${i + 1}/${targets.length}] ${mongoAcc.name} (${mongoAcc.tag}) post=${mongoAcc.legend?.logSettings?.post}`);
+
+      const rankInfo = buildLegendDayRankInfo(mongoAcc, japanRankMap);
+      resultR1 = await fCanvas.legendStatsR1(client, mongoAcc, 'previous');
       if (!resultR1?.attachment) {
         skippedNoImg += 1;
         console.warn(
@@ -902,14 +937,18 @@ async function sendLegendResult(client, seasonData) {
       await functions.sleep(500);
     } catch (error) {
       failed += 1;
-      console.error(`[sendLegendResult ${i + 1}/${mongoAccs.length}] error (${mongoAcc.tag}):`, error);
+      console.error(`[sendLegendResult ${i + 1}/${targets.length}] error (${tag}):`, error);
       await functions.sleep(1000);
+    } finally {
+      if (resultR1) resultR1.attachment = null;
+      mongoAcc = null;
+      resultR1 = null;
     }
   }
 
   await sendLegendSummaryByPilot(client, seasonData, summaryByPilot);
   console.log(
-    `end: sendLegendResult sent=${sent} noImg=${skippedNoImg} deliveryFail=${skippedDelivery} err=${failed} elapsed=${Date.now() - startedAt}ms accounts=${mongoAccs.length}`,
+    `end: sendLegendResult sent=${sent} noImg=${skippedNoImg} deliveryFail=${skippedDelivery} err=${failed} elapsed=${Date.now() - startedAt}ms accounts=${targets.length}`,
   );
 }
 
@@ -926,11 +965,9 @@ async function saveAllLegend1DayRanks(client, seasonData) {
   };
   const options = {
     projection: {
-      _id: 0,
-      tag: 1,
-      name: 1,
-      legend: 1,
-      leagueTier: 1,
+      ...LEGEND_DAY_PROJECTION,
+      'legend.current.rank': 1,
+      legendStatistics: 1,
     },
   };
 
@@ -1042,18 +1079,16 @@ async function applyLegend1EndedDayDefenseAvgFill(client, seasonData) {
     'legend.days.0': { $exists: true },
   };
   const options = {
-    projection: {
-      _id: 0,
-      tag: 1,
-      name: 1,
-      legend: 1,
-      leagueTier: 1,
-    },
+    projection: LEGEND_DAY_PROJECTION,
   };
 
+  const findStartedAt = Date.now();
   const cursor = client.clientMongo.db('jwc').collection('accounts').find(query, options);
   const mongoAccs = await cursor.toArray();
   await cursor.close();
+  console.log(
+    `applyLegend1EndedDayDefenseAvgFill loaded=${mongoAccs.length} elapsed=${Date.now() - findStartedAt}ms`,
+  );
 
   console.log(`applyLegend1EndedDayDefenseAvgFill: ${mongoAccs.length} accounts`);
   let applied = 0;

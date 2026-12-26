@@ -606,6 +606,12 @@ class PollingSystem {
     mode = 'full',
     syncPolling = true,
   } = {}) {
+    if (mode === 'full' && isHeavyCronRunning()) {
+      console.log(
+        `⏭️ monitoring accounts update deferred (heavy cron: ${getHeavyCronJob()})`,
+      );
+      return;
+    }
     const t0 = Date.now();
     try {
       const accounts = await this.fetchMonitoringAccountsFromMongo(mode);
@@ -634,6 +640,9 @@ class PollingSystem {
   async handlePlayerStatsChange(beforePlayerStats, afterPlayerStats) {
     const tagPlayer = afterPlayerStats.tag;
     if (!this.accountsLegendReady) {
+      return;
+    }
+    if (isHeavyCronRunning()) {
       return;
     }
     if (!this.accountsLegend || this.accountsLegend.length === 0) {

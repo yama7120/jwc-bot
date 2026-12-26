@@ -5,15 +5,21 @@ import * as fCron from '../functions/fCron.js';
 import * as fLegend from '../functions/fLegend.js';
 import * as fClanWarNotify from '../functions/fClanWarNotify.js';
 import { reportError } from '../functions/errorReport.js';
+import {
+  isHeavyCronRunning,
+  getHeavyCronJob,
+} from '../functions/heavyCronGuard.js';
 import cron from 'node-cron';
 
 const cronLocks = new Map();
+let cronClient = null;
 
 export default {
   name: Events.ClientReady,
   once: true, // true -> 一度だけ
 
   async execute(client) {
+    cronClient = client;
     const guildCount = client.guilds.cache.size;
     client.user.setPresence({
       activities: [
@@ -64,6 +70,12 @@ export default {
 
     // legends200: 30分ごと（location 榜はバトルログでは Mongo のみ参照）
     scheduleCronWithGuard('legends200', '00 */30 * * * *', async () => {
+      if (isHeavyCronRunning()) {
+        console.log(
+          `⏭️ legends200 skipped (heavy cron: ${getHeavyCronJob()})`,
+        );
+        return;
+      }
       await fMongo.legends200(client);
       console.log('END: fMongo.legends200');
     });
@@ -72,7 +84,7 @@ export default {
     scheduleCronWithGuard('cronUpdate2pmLegend1', '00 00 05 * * *', async () => {
       await fCron.cronUpdate2pmLegend1(client);
       console.log('END: fCron.cronUpdate2pmLegend1');
-    }, { timeoutMs: 45 * 60 * 1000 });
+    }, { timeoutMs: 90 * 60 * 1000 });
 
     // 月曜 08:00 JST (= 日曜 23:00 UTC) — ranked week end reminder (6h before Mon 14:00 JST reset)
     scheduleCronWithGuard(
@@ -90,6 +102,12 @@ export default {
       'clanWarNotify',
       '*/5 * * * *',
       async () => {
+        if (isHeavyCronRunning()) {
+          console.log(
+            `⏭️ clanWarNotify skipped (heavy cron: ${getHeavyCronJob()})`,
+          );
+          return;
+        }
         await fClanWarNotify.cronClanWarNotify(client);
         console.log('END: fClanWarNotify.cronClanWarNotify');
       },
@@ -162,17 +180,30 @@ function scheduleCronWithGuard(jobName, expression, task, options = {}) {
     }
     cronLocks.set(jobName, true);
     const startedAt = Date.now();
+    const taskPromise = Promise.resolve().then(() => task());
     try {
-      await withTimeout(task(), timeoutMs, jobName);
+      await withTimeout(taskPromise, timeoutMs, jobName);
       const elapsed = Date.now() - startedAt;
       void elapsed;
     } catch (error) {
       const elapsed = Date.now() - startedAt;
       console.error(`[CRON][ERROR] ${jobName} (${elapsed} ms):`, error);
-      await reportError(client, error, {
-        source: `cron:${jobName}`,
-        context: { cronJob: jobName },
-      });
+      if (cronClient) {
+        await reportError(cronClient, error, {
+          source: `cron:${jobName}`,
+          context: { cronJob: jobName },
+        });
+      }
+      if (String(error?.message ?? '').includes('[CRON][TIMEOUT]')) {
+        try {
+          await taskPromise;
+        } catch (taskError) {
+          console.error(
+            `[CRON][ERROR] ${jobName} continued after timeout:`,
+            taskError,
+          );
+        }
+      }
     } finally {
       cronLocks.set(jobName, false);
     }
