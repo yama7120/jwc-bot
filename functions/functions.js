@@ -246,6 +246,43 @@ function tagReplacer(tag) {
 }
 export { tagReplacer };
 
+function divisionKey(division) {
+  return String(division ?? '')
+    .trim()
+    .toLowerCase();
+}
+
+function divisionEmote(division) {
+  const key = divisionKey(division);
+  if (!key || key === 'no division') {
+    return '';
+  }
+  return config.emote[`div_${key}`] ?? '';
+}
+export { divisionEmote };
+
+function divisionLabel(division) {
+  const key = divisionKey(division);
+  if (!key || key === 'no division') {
+    return '';
+  }
+  const cupDiv = (config.cupDivisions ?? []).find((item) => item.value === key);
+  if (cupDiv) {
+    return cupDiv.name;
+  }
+  return key.toUpperCase();
+}
+export { divisionLabel };
+
+function cupDivisionOrder(division) {
+  const key = divisionKey(division);
+  const index = (config.cupDivisions ?? []).findIndex(
+    (item) => item.value === key,
+  );
+  return index === -1 ? 999 : index;
+}
+export { cupDivisionOrder };
+
 /** Discord autocomplete label (team_name 未設定時に "ABBR: null" にならない). */
 function formatTeamAutocompleteName(clanAbbr, teamName) {
   const abbr = String(clanAbbr ?? '').toUpperCase();

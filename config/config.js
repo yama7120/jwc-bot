@@ -7,8 +7,8 @@ export default {
   lvTHmix: [19, 17, 16],
   rangeLvTH: { min: 12, max: 19 },
   cronWarStatus: { j1: 'on', j2: 'on', swiss: 'on', mix: 'on', cup: 'on' }, // on / off
-  season: { j1: 20, j2: 20, j: 20, swiss: 20, mix: 20, cup: 1 },
-  seasonNext: { j1: 21, j2: 21, swiss: 21, mix: 21, cup: 1 }, // 応募受付時の表示、ロール付与時
+  season: { j1: 20, j2: 20, j: 20, swiss: 20, mix: 20, cup: 2 },
+  seasonNext: { j1: 21, j2: 21, swiss: 21, mix: 21, cup: 2 }, // 応募受付時の表示、ロール付与時
   seasonLast: { j1: 19, j2: 19, swiss: 19, mix: 19, cup: 1 },
   league: {
     j1: 'J1',
@@ -49,6 +49,16 @@ export default {
     mix: 5,
     cup: 3,
   }, // 予選週数
+  cupDivisions: [
+    { name: 'GAUNTLET', value: 'gauntlet' },
+    { name: 'MIRROR', value: 'mirror' },
+    { name: 'CROWN', value: 'crown' },
+    { name: 'METEOR', value: 'meteor' },
+    { name: 'FIREBALL', value: 'fireball' },
+    { name: 'SPEAR', value: 'spear' },
+    { name: 'BACKPACK', value: 'backpack' },
+    { name: 'REVENGE', value: 'revenge' },
+  ],
   emote: {
     discord: '<:discord:1318762607276069035>',
     jwc: '<:JWC:930381270482030602>',
@@ -97,6 +107,14 @@ export default {
     div_cloak: '<:Archer_Queen:884406412145487882>',
     div_tome: '<:Grand_Warden:884406543955660810>',
     div_shield: '<:Royal_Champion:884406597646954507>',
+    div_gauntlet: '<:eqGiantGauntlet:1190170936394129448>',
+    div_mirror: '<:eqMagicMirror:1271471182205681846>',
+    div_crown: '<:eqDarkCrown:1381621323406508233>',
+    div_meteor: '<:eqMeteorStaff:1426039889039724594>',
+    div_fireball: '<:eqFireball:1216745364644827207>',
+    div_spear: '<:eqRocketSpear:1250697643810619443>',
+    div_backpack: '<:eqRocketBackpack:1491967601390256288>',
+    div_revenge: '<:eqRevengeDeck:1543527177075564697>',
     iconNormalTroops: '<:iconBarbarian:1225794069473529967>',
     iconDarkTroops: '<:iconMinion:1225794159202533448>',
     iconNormalSpells: '<:iconLightning:1225794314429403208>',

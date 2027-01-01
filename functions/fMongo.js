@@ -808,12 +808,19 @@ async function standings(clientMongo, league) {
       'score.sumQ.clan.destruction': -1,
       clan_abbr: 1,
     };
-  } else if (league == 'swiss' || league == 'cup') {
+  } else if (league == 'swiss') {
     sort = {
       'score.sum.point': -1,
       //'score.sum.numWar': 1,
       'score.sum.starDifference': -1,
       'score.sum.clan.destruction': -1,
+      clan_abbr: 1,
+    };
+  } else if (league == 'cup') {
+    sort = {
+      'score.sumQ.point': -1,
+      'score.sumQ.starDifference': -1,
+      'score.sumQ.clan.destruction': -1,
       clan_abbr: 1,
     };
   }
@@ -826,14 +833,53 @@ async function standings(clientMongo, league) {
   let standings = await cursor.toArray();
   await cursor.close();
 
+  if (league == 'cup') {
+    standings.sort((a, b) => {
+      const divDiff =
+        functions.cupDivisionOrder(a.division) -
+        functions.cupDivisionOrder(b.division);
+      if (divDiff !== 0) {
+        return divDiff;
+      }
+      const scoreA = a.score?.sumQ;
+      const scoreB = b.score?.sumQ;
+      if (!scoreA && !scoreB) {
+        return String(a.clan_abbr).localeCompare(String(b.clan_abbr));
+      }
+      if (!scoreA) return 1;
+      if (!scoreB) return -1;
+      if ((scoreB.point ?? 0) !== (scoreA.point ?? 0)) {
+        return (scoreB.point ?? 0) - (scoreA.point ?? 0);
+      }
+      if ((scoreB.starDifference ?? 0) !== (scoreA.starDifference ?? 0)) {
+        return (scoreB.starDifference ?? 0) - (scoreA.starDifference ?? 0);
+      }
+      const destA = scoreA.clan?.destruction ?? 0;
+      const destB = scoreB.clan?.destruction ?? 0;
+      if (destB !== destA) {
+        return destB - destA;
+      }
+      return String(a.clan_abbr).localeCompare(String(b.clan_abbr));
+    });
+  }
+
   let arrStandings = [];
   let teamStatsAbove = {};
+  let teamsInGroup = 0;
   standings.forEach((team, index) => {
     let teamStats = {};
+    const sameDivisionAsAbove =
+      league != 'cup' ||
+      (index != 0 &&
+        functions.cupDivisionOrder(team.division) ==
+          functions.cupDivisionOrder(teamStatsAbove.division));
+    if (league == 'cup') {
+      teamsInGroup = sameDivisionAsAbove ? teamsInGroup + 1 : 1;
+    }
     if (team.score) {
-      if (league == 'j1' || league == 'mix') {
+      if (league == 'j1' || league == 'mix' || league == 'cup') {
         teamStats.sumScore = team.score.sumQ;
-      } else if (league == 'j2' || league == 'swiss' || league == 'cup') {
+      } else if (league == 'j2' || league == 'swiss') {
         teamStats.sumScore = team.score.sum;
       }
       if (team.score.penalty != null) {
@@ -841,6 +887,9 @@ async function standings(clientMongo, league) {
       }
       if (
         index != 0 &&
+        sameDivisionAsAbove &&
+        teamStats.sumScore &&
+        teamStatsAbove.sumScore &&
         teamStats.sumScore.point == teamStatsAbove.sumScore.point &&
         teamStats.sumScore.nWar == teamStatsAbove.sumScore.nWar &&
         teamStats.sumScore.starDifference ==
@@ -851,9 +900,13 @@ async function standings(clientMongo, league) {
           teamStatsAbove.sumScore.clan.allAttackTypes.hitrate.total
       ) {
         teamStats.rank = teamStatsAbove.rank;
+      } else if (league == 'cup') {
+        teamStats.rank = teamsInGroup;
       } else {
         teamStats.rank = index + 1;
       }
+    } else if (league == 'cup') {
+      teamStats.rank = teamsInGroup;
     } else {
       teamStats.rank = index + 1;
     }

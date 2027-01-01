@@ -1618,6 +1618,10 @@ export { teamStats };
 async function standings(clientMongo, league, standings, leagueStats) {
   standings = await hydrateStandingsLogos(clientMongo, standings);
 
+  if (league == 'cup') {
+    return standingsCup(league, standings, leagueStats);
+  }
+
   const widthCanvas = config.canvasSize.width;
   const heightCanvas = config.canvasSize.height;
   let myCanvas = Canvas.createCanvas(
@@ -2263,6 +2267,192 @@ async function standings(clientMongo, league, standings, leagueStats) {
   });
 
   return attachment;
+}
+
+function discordEmojiPngUrl(emote) {
+  const match = String(emote ?? '').match(/:(\d+)>/);
+  return match ? `https://cdn.discordapp.com/emojis/${match[1]}.png` : null;
+}
+
+async function standingsCup(league, standings, leagueStats) {
+  const widthCanvas = config.canvasSize.width;
+  const heightCanvas = config.canvasSize.height;
+  const myCanvas = Canvas.createCanvas(widthCanvas, heightCanvas);
+  const ctx = myCanvas.getContext('2d');
+  const widthCenter = widthCanvas / 2;
+
+  const bgImage = await Canvas.loadImage(`./image/bg/war_${league}.png`);
+  ctx.drawImage(bgImage, 0, 0, widthCanvas, heightCanvas);
+
+  ctx.fillStyle = config.rgb.snowWhite;
+  ctx.strokeStyle = config.rgb.snowWhite;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  setFont(ctx, config.canvasFontSize.large);
+  ctx.fillText(`STANDINGS | ${config.league[league]}`, widthCenter, 160);
+
+  const grouped = new Map();
+  for (const division of config.cupDivisions) {
+    grouped.set(division.value, []);
+  }
+  const others = [];
+  for (const team of standings ?? []) {
+    const key = String(team.division ?? '')
+      .trim()
+      .toLowerCase();
+    if (grouped.has(key)) {
+      grouped.get(key).push(team);
+    } else {
+      others.push(team);
+    }
+  }
+
+  const groups = config.cupDivisions.map((division) => ({
+    division,
+    teams: grouped.get(division.value) ?? [],
+  }));
+  if (others.length > 0) {
+    groups.push({
+      division: { name: 'TBD', value: 'tbd' },
+      teams: others,
+    });
+  }
+
+  const colCount = 2;
+  const rowCount = Math.ceil(groups.length / colCount);
+  const marginX = 70;
+  const top = 250;
+  const bottom = 240;
+  const gapX = 40;
+  const gapY = 24;
+  const cellW = (widthCanvas - marginX * 2 - gapX) / colCount;
+  const cellH = (heightCanvas - top - bottom - gapY * (rowCount - 1)) / rowCount;
+
+  const emojiCache = {};
+  for (let i = 0; i < groups.length; i++) {
+    const group = groups[i];
+    const col = i % colCount;
+    const row = Math.floor(i / colCount);
+    const x = marginX + col * (cellW + gapX);
+    const y = top + row * (cellH + gapY);
+
+    ctx.globalAlpha = 0.45;
+    ctx.fillStyle = config.rgb.black;
+    ctx.fillRect(x, y, cellW, cellH);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = config.rgb.snowWhite;
+
+    const emote = functions.divisionEmote(group.division.value);
+    const emojiUrl = discordEmojiPngUrl(emote);
+    let headerX = x + 36;
+    if (emojiUrl) {
+      try {
+        if (!emojiCache[emojiUrl]) {
+          emojiCache[emojiUrl] = await Canvas.loadImage(emojiUrl);
+        }
+        const icon = emojiCache[emojiUrl];
+        ctx.drawImage(icon, headerX, y + 18, 52, 52);
+        headerX += 64;
+      } catch (error) {
+        console.warn(`[standingsCup] emoji load failed: ${emojiUrl}`, error);
+      }
+    }
+
+    ctx.textAlign = 'left';
+    setFont(ctx, config.canvasFontSize.small);
+    ctx.fillText(group.division.name, headerX, y + 44);
+
+    const teams = group.teams;
+    if (teams.length == 0) {
+      ctx.fillStyle = config.rgb.gray200;
+      setFont(ctx, config.canvasFontSize.xxSmall);
+      ctx.fillText('no teams', x + 36, y + 120);
+      ctx.fillStyle = config.rgb.snowWhite;
+      continue;
+    }
+
+    const rowTop = y + 90;
+    const rowH = Math.min(110, (cellH - 110) / Math.max(teams.length, 1));
+    for (let t = 0; t < teams.length; t++) {
+      const team = teams[t];
+      const rowY = rowTop + t * rowH + rowH / 2;
+      ctx.textAlign = 'center';
+      setFont(ctx, config.canvasFontSize.xSmall);
+      ctx.fillText(String(team.rank ?? t + 1), x + 36, rowY);
+
+      const logoSize = Math.min(64, rowH * 0.7);
+      await drawTeamLogo(
+        ctx,
+        team.logo_url,
+        logoSize,
+        x + 70,
+        rowY - logoSize / 2,
+        team.clan_abbr,
+        getStandingsLogoData(team),
+      );
+
+      ctx.textAlign = 'left';
+      setFont(ctx, config.canvasFontSize.xxSmall);
+      ctx.fillText(String(team.clan_abbr ?? '').toUpperCase(), x + 150, rowY - 16);
+      const teamName = String(team.team_name ?? '')
+        .replace(/\\/g, '')
+        .replace(/‪⋆͛/g, '');
+      setFontJP(ctx, config.canvasFontSize.xxxxSmall);
+      ctx.fillText(teamName, x + 150, rowY + 18);
+
+      const score = team.sumScore;
+      ctx.textAlign = 'right';
+      setFont(ctx, config.canvasFontSize.xxSmall);
+      if (score) {
+        let wl = `${score.nWin}-${score.nLoss}`;
+        if (score.nTie) {
+          wl += `-${score.nTie}`;
+        }
+        const sd =
+          score.starDifference < 0
+            ? `${score.starDifference}`
+            : `+${score.starDifference}`;
+        ctx.fillText(`${wl}  ${sd}`, x + cellW - 28, rowY - 12);
+        const dest = Math.round((score.clan?.destruction ?? 0) * 10) / 10;
+        ctx.fillStyle = config.rgb.gray200;
+        ctx.fillText(`${dest}%`, x + cellW - 28, rowY + 18);
+        ctx.fillStyle = config.rgb.snowWhite;
+      } else {
+        ctx.fillStyle = config.rgb.gray200;
+        ctx.fillText('-', x + cellW - 28, rowY);
+        ctx.fillStyle = config.rgb.snowWhite;
+      }
+    }
+  }
+
+  const lengthLogoJwc = 100;
+  const imgJwcLogo = await Canvas.loadImage('./image/JWC.png');
+  ctx.textAlign = 'center';
+  ctx.drawImage(
+    imgJwcLogo,
+    widthCenter - lengthLogoJwc / 2,
+    heightCanvas - 200,
+    lengthLogoJwc,
+    lengthLogoJwc,
+  );
+  ctx.fillStyle = config.rgb.snowWhite;
+  setFont(ctx, config.canvasFontSize.xxxSmall);
+  ctx.fillText(`SEASON ${config.season[league]}`, widthCenter, heightCanvas - 70);
+
+  ctx.fillStyle = config.rgb.gray200;
+  const timeJst = toZonedTime(Date.now(), 'Asia/Tokyo');
+  setFont(ctx, config.canvasFontSize.xxxSmall, FONTS.MAIN, 'italic');
+  ctx.fillText(
+    format(timeJst, 'pp, PPPP') + ' [JST]',
+    widthCenter,
+    heightCanvas - 110,
+  );
+
+  const pngData = await myCanvas.encode('png');
+  return new AttachmentBuilder(pngData, {
+    name: `standings_${league}.png`,
+  });
 }
 export { standings };
 

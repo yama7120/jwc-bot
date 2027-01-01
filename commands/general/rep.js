@@ -112,6 +112,14 @@ let data = new SlashCommandBuilder()
                 { name: 'SHIELD', value: 'shield' },
                 { name: 'A', value: 'a' },
                 { name: 'B', value: 'b' },
+                { name: 'GAUNTLET', value: 'gauntlet' },
+                { name: 'MIRROR', value: 'mirror' },
+                { name: 'CROWN', value: 'crown' },
+                { name: 'METEOR', value: 'meteor' },
+                { name: 'FIREBALL', value: 'fireball' },
+                { name: 'SPEAR', value: 'spear' },
+                { name: 'BACKPACK', value: 'backpack' },
+                { name: 'REVENGE', value: 'revenge' },
               ),
           )
           .addStringOption((option) =>

@@ -960,7 +960,11 @@ async function leagueStandings(interaction, client) {
 
   let description = '';
   try {
-    description = await setDescriptionStandings(iLeague, mongoLeagueStats.standings);
+    if (iLeague == 'cup') {
+      description = setDescriptionStandingsCup(mongoLeagueStats.standings);
+    } else {
+      description = await setDescriptionStandings(iLeague, mongoLeagueStats.standings);
+    }
   }
   catch (error) {
     console.error(error);
@@ -1019,7 +1023,12 @@ async function setDescriptionStandings(iLeague, standings) {
   await Promise.all(standings.map(async (team, index) => {
     return_str += `${team.rank}. **${team.team_name}**`;
     if (team.division) {
-      return_str += ` ${config.emote[`div_${team.division.toLowerCase()}`]}`;
+      const emoteDiv = functions.divisionEmote(team.division);
+      if (emoteDiv) {
+        return_str += ` ${emoteDiv}`;
+      } else {
+        return_str += ` *${functions.divisionLabel(team.division)}*`;
+      }
     };
     return_str += `\n`;
 
@@ -1074,6 +1083,74 @@ async function setDescriptionStandings(iLeague, standings) {
 
   return return_str;
 };
+
+function setDescriptionStandingsCup(standings) {
+  const teams = Array.isArray(standings) ? standings : [];
+  const grouped = new Map();
+  for (const division of config.cupDivisions) {
+    grouped.set(division.value, []);
+  }
+  const others = [];
+
+  for (const team of teams) {
+    const key = String(team.division ?? '')
+      .trim()
+      .toLowerCase();
+    if (grouped.has(key)) {
+      grouped.get(key).push(team);
+    } else {
+      others.push(team);
+    }
+  }
+
+  let return_str = '';
+  const appendTeam = (team) => {
+    return_str += `${team.rank}. **${team.team_name}**\n`;
+    if (!team.sumScore) {
+      return_str += `\n`;
+      return;
+    }
+    const sumScore = team.sumScore;
+    return_str += `**${sumScore.nWin}**-${sumScore.nLoss}`;
+    if (sumScore.nTie > 0) {
+      return_str += `-${sumScore.nTie}`;
+    }
+    if (sumScore.starDifference >= 0) {
+      return_str += ` ${config.emote.star}+`;
+    } else {
+      return_str += ` ${config.emote.star}`;
+    }
+    return_str += `${sumScore.starDifference} `;
+    return_str += ` _${sumScore.clan?.destruction ?? 0}%_ `;
+    if (sumScore.penalty != null) {
+      return_str += `\n`;
+      return_str += `_${sumScore.penalty.note}_`;
+    }
+    return_str += `\n\n`;
+  };
+
+  for (const division of config.cupDivisions) {
+    const emoteDiv = functions.divisionEmote(division.value);
+    return_str += `### ${emoteDiv} ${division.name}\n`;
+    const groupTeams = grouped.get(division.value);
+    if (groupTeams.length == 0) {
+      return_str += `_no teams_\n\n`;
+      continue;
+    }
+    for (const team of groupTeams) {
+      appendTeam(team);
+    }
+  }
+
+  if (others.length > 0) {
+    return_str += `### TBD\n`;
+    for (const team of others) {
+      appendTeam(team);
+    }
+  }
+
+  return return_str.trim() || '_no data_';
+}
 
 async function setDescriptionStandingsGroupStage(standings) {
   let return_str = '';
