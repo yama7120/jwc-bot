@@ -2051,11 +2051,11 @@ async function editRoleMain(interaction, user, action, league, flagReturn) {
   const seasonRoles = config.roleId.repsServer[seasonStr];
   const roleIdAll = seasonRoles?.all;
   const roleIdLeague = seasonRoles?.[league];
-  const roleIdJ1 = config.roleId.repsServer[seasonStr].j1;
-  const roleIdJ2 = config.roleId.repsServer[seasonStr].j2;
-  const roleIdS = config.roleId.repsServer[seasonStr].swiss;
-  const roleIdM = config.roleId.repsServer[seasonStr].mix;
-  const roleIdC = config.roleId.repsServer[seasonStr]?.cup;
+  const roleIdJ1 = seasonRoles?.j1;
+  const roleIdJ2 = seasonRoles?.j2;
+  const roleIdS = seasonRoles?.swiss;
+  const roleIdM = seasonRoles?.mix;
+  const roleIdC = seasonRoles?.cup;
   const arrRolesAll = [roleIdJ1, roleIdJ2, roleIdS, roleIdM];
 
   if (action == 'add') {
