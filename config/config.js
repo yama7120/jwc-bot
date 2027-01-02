@@ -132,20 +132,22 @@ export default {
     },
     rule: {
       j: {
-        season: 20,
-        url: 'https://docs.google.com/document/d/1n6KPhaGIptZ_xGKCNqjpjqBeoZ1xrMCm4WZu4RCT8Dc/edit?usp=sharing',
+        season: 21,
+        url: 'https://docs.google.com/document/d/1NgI4ly6P_mUakAPt_IOlIsAItE7Rgz1lAwsaNhwNsOE/edit?usp=sharing',
       },
       swiss: {
-        season: 20,
-        url: 'https://docs.google.com/document/d/1R7Kd2kWrkOraEbo2Gl6ELww9Q7RUtXP9o6mQMkCSRCE/edit?usp=sharing',
+        season: 21,
+        url: 'https://docs.google.com/document/d/1xi5wkehXNpV7d4s1KmfuOVV1cw7bwdAWRZ6F2_SVLQY/edit?usp=sharing',
       },
+      /*
       mix: {
         season: 20,
         url: 'https://docs.google.com/document/d/1Q5hZ8qY205991PXLuYH3yzorKlL0gP3b9BlKC7Igzng/edit?usp=sharing',
       },
+      */
       cup: {
-        season: 1,
-        url: 'https://docs.google.com/document/d/1IFBVk1Djce5tfc42d5AXZg8BfPw0MxElOzHwygQAVIs/edit?usp=sharing',
+        season: 2,
+        url: 'https://docs.google.com/document/d/1R7dXB-U5bHu6OOHuPkCYD5wAzzRSzq4S0VjNsTsp3iM/edit?usp=sharing',
       },
       /*
       mix5v: {
